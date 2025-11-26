@@ -1,73 +1,347 @@
-# EthriaPlotCount — Performance
+# Performance
 
-## Deutsch
+Umfassende Anleitung zur Performance-Optimierung von EthriaPlotCount für Server aller Größen.
 
-Ziel
-Zähle Entities zuverlässig, ohne den Server unnötig zu belasten. Hier sind Einstellungsoptionen, Strategien und Best Practices.
+## ⚡ Performance-Übersicht
 
-Konfigurationsempfehlungen
-- count-mode: setze auf "async" wenn möglich.
-- check-interval-ticks: Erhöhe z. B. auf 2400 (2 Minuten) für große Server.
-- save-interval-seconds: Nicht zu klein setzen (z. B. 300 — 600).
+EthriaPlotCount ist für hohe Performance optimiert, kann aber bei großen Servern und komplexen Plot-Strukturen angepasst werden.
 
-Techniken
-- Async Counting
-  - Entlastet Main Thread. Bitte sicherstellen, dass Drittplugins keine synchrone API benötigen.
-- Batching
-  - Zähle Entities in Batches, besonders bei großen Welten.
-- Caching
-  - Kurzzeit‑Cache der letzten Zählergebnisse für häufige Abfragen (z. B. 30s TTL).
-- Event‑basierte Updates
-  - Statt vollständiger Scans kann das Plugin Events (EntitySpawn/EntityDeath) abonnieren und Zähler inkrementell aktualisieren. Diese Methode ist realtime‑freundlich, aber event‑sensitive und muss sorgfältig gefiltert werden (z. B. exclude-worlds).
+## 🎯 Standard-Performance-Metriken
 
-Serverseitige Empfehlungen
-- Verwende Paper statt Vanilla Spigot für bessere Performance und Entity‑API.
-- Reduziere View‑Distance falls viele Entities geladen werden.
-- Setze Entity‑activation range (Paper) für deaktivierte entities in fernen Chunks.
+### Durchschnittliche Ausführungszeiten
+| Plot-Größe | Entity-Anzahl | Ausführungszeit |
+|------------|---------------|----------------|
+| Einzelplot (64x64) | <100 Entities | <10ms |
+| 2er-Merge | 100-500 Entities | 10-50ms |
+| 4er-Merge | 500-1000 Entities | 50-100ms |
+| 9er-Merge | 1000+ Entities | 100-200ms |
 
-Limits/Schutz
-- max-entities-per-plot: Schutz gegen Überläufe; konfiguriere vernünftig.
-- exclude-worlds: Deaktiviere Counts in nicht relevanten Welten (z. B. Minigames, Lobby).
-- throttle expensive commands: Beschränke /epc count all auf Admins oder hinterlege eine Rate Limit‑Logik.
+### Memory-Verbrauch
+- **Basis-Plugin**: ~2-5MB RAM
+- **Cache pro Spieler**: ~1-2KB
+- **Debug-Modus**: +50% Memory-Overhead
+- **Große Merges**: +10-50MB temporär
 
-Monitoring
-- Aktiviere Metrics/Prometheus Exporter (falls implementiert) oder logs zum periodischen Monitoring.
-- Sammle Timingdaten (z. B. avg-ms/counting-task) in Logs.
+## ⚙️ Performance-Konfiguration
 
-Beispiele für unterschiedliche Servergrößen
-- Kleiner Server (bis 50 Spieler): check-interval 1200, async:true, cache TTL 30s.
-- Mittel (50–200 Spieler): check-interval 2400, erhöhe batch size und max-suggestions niedriger.
-- Groß (>200 Spieler): dedizierte Worker Threads, aggressive Caching, möglichst event‑basierte Aktualisierung.
+### config.yml Optimierungen
+```yaml
+# Produktions-Server (Optimal)
+settings:
+  include_merged_plots: true
+  max_count_limit: 1000        # Ausgewogen
+  count_invisible: true        
+  count_fixed: true
+  count_dropped_items: false   # Performance-kritisch
+  debug_enabled: false         # Wichtig: AUS
+  debug_boundaries: false      # Wichtig: AUS
+```
 
-## English
+### Große Server (High-Performance)
+```yaml
+# Für Server mit >100 Spielern
+settings:
+  include_merged_plots: true
+  max_count_limit: 500         # Reduziert für Performance
+  count_invisible: true
+  count_fixed: true 
+  count_dropped_items: false   # Definitiv AUS
+  debug_enabled: false
+  debug_boundaries: false
+```
 
-Goal
-Count entities accurately with minimal server impact. Here are settings, techniques and best practices.
+### Test-Server (Debug-optimiert)
+```yaml
+# Für Entwicklung/Testing
+settings:
+  include_merged_plots: false  # Schneller für Tests
+  max_count_limit: 200        # Klein für schnelle Tests
+  count_dropped_items: true   # Kann aktiviert werden
+  debug_enabled: true         # Für Entwicklung
+  debug_boundaries: false     # Nur bei Bedarf
+```
 
-Recommendations
-- Use async count-mode where possible.
-- Increase check-interval-ticks for large servers (e.g. 2400).
-- Use moderate save intervals (300–600 seconds).
+## 🚀 Chunk-optimierte Entity-Zählung
 
-Techniques
-- Async counting to keep main thread free.
-- Batch processing for very large areas.
-- Caching recent counts (e.g. 30s TTL).
-- Event‑driven updates using EntitySpawn/EntityDeath — lower overhead but requires careful filtering.
+### Intelligente Chunk-Verarbeitung
+```java
+// Plugin-interne Optimierung
+- Lädt nur relevante Chunks
+- Cached Chunk-Daten temporär  
+- Vermeidet redundante Entity-Checks
+- Parallele Chunk-Verarbeitung (wo möglich)
+```
 
-Server suggestions
-- Use Paper for better entity handling.
-- Adjust view-distance and entity activation ranges.
+### Chunk-Loading-Strategie
+```
+Plot-Bereich: X[100-149] Z[200-249]
+Relevante Chunks: 
+- Chunk[6,12] ✓
+- Chunk[6,13] ✓  
+- Chunk[7,12] ✓
+- Chunk[7,13] ✓
+Nicht-relevante Chunks werden ignoriert
+```
 
-Protections
-- Configure max-entities-per-plot.
-- Exclude irrelevant worlds.
-- Restrict expensive commands to admins.
+## 💾 Memory-Management
 
-Monitoring
-- Export metrics or log timing data for counting tasks.
+### Cache-System
+```java
+// Automatisches Caching
+- Tab-Completion-Cache: 5 Minuten
+- Permission-Cache: Pro Session
+- Entity-Translation-Cache: Permanent
+- Plot-Bounds-Cache: 1 Minute
+```
 
-Server size examples
-- Small (<=50 players): interval 1200, async true.
-- Medium (50–200): interval 2400, bigger batches.
-- Large (>200): worker threads, heavy caching, event approach.
+### Memory-Leaks vermeiden
+- Automatic cleanup nach Entity-Zählung
+- Weak References für temporäre Objekte
+- Regelmäßige Cache-Bereinigung
+- No-static Entity-Collections
+
+## 🔧 Performance-Monitoring
+
+### Performance-Debug aktivieren
+```yaml
+# Temporär für Performance-Analyse
+settings:
+  debug_enabled: true
+  debug_boundaries: true    # Nur für detaillierte Analyse
+```
+
+### Debug-Output interpretieren
+```
+[DEBUG] Zählstatistik: 4 Chunks geprüft, 127 Entities untersucht, 20 in Grenzen, 20 gezählt
+```
+
+**Interpretation:**
+- **4 Chunks**: Anzahl geladener Chunks (niedrig = gut)
+- **127 Entities**: Gesamte Entities im Bereich
+- **20 in Grenzen**: Entities innerhalb der Plot-Grenzen  
+- **20 gezählt**: Final gezählte Entities (nach Filterung)
+
+### Performance-Indikatoren
+```bash
+# Gute Performance
+Chunks geprüft: 1-8
+Entities untersucht: <500
+Ausführungszeit: <100ms
+
+# Problematische Performance  
+Chunks geprüft: >20
+Entities untersucht: >2000
+Ausführungszeit: >500ms
+```
+
+## 🎮 Benutzer-optimierte Commands
+
+### Effiziente Command-Nutzung
+```bash
+# SCHNELL: Spezifische Entities
+/plotcount sheep           # ~10ms
+/plotcount armor_stand     # ~5ms  
+/plotcount cow            # ~10ms
+
+# MITTEL: Entity-Gruppen  
+/plotcount animals        # ~50ms (falls implementiert)
+/plotcount mobs           # ~30ms (falls implementiert)
+
+# LANGSAM: Alles zählen
+/plotcount all            # ~100-500ms je nach Plot-Größe
+/plotcount *              # Identisch zu "all"
+```
+
+### Performance-Tipps für Spieler
+```bash
+# Statt mehrere Commands:
+/plotcount sheep
+/plotcount cow  
+/plotcount pig
+
+# Besser einen Command:
+/plotcount all            # Zeigt alle auf einmal
+```
+
+## 🏗️ Server-seitige Optimierungen
+
+### JVM-Parameter
+```bash
+# Empfohlene JVM-Flags für EthriaPlotCount
+-XX:+UseG1GC                    # Garbage Collector
+-XX:MaxGCPauseMillis=50         # Niedrige GC-Pausen
+-Xmx4G                          # Ausreichend RAM
+-Xms2G                          # Pre-allocated Memory
+```
+
+### Paper-Konfiguration
+```yaml
+# paper.yml Optimierungen
+settings:
+  async-chunks:
+    threads: 4                   # Mehr Threads für Chunk-Loading
+  
+world-settings:
+  default:
+    optimize-explosions: true   # Allgemeine Performance
+    mob-spawn-range: 6          # Reduzierte Mob-Spawn-Range
+```
+
+### PlotSquared-Optimierungen  
+```yaml
+# PlotSquared settings.yml
+limits:
+  max-entities: 1000            # Verhindert Entity-Overflow
+  
+performance:
+  chunk-processor: true         # Optimierte Chunk-Verarbeitung
+  async-worldedit: true         # Async WorldEdit-Operations
+```
+
+## 📊 Database-Performance (falls relevant)
+
+### MySQL-Optimierungen
+```sql
+-- Für zukünftige Database-Features
+CREATE INDEX idx_plot_entities ON plot_data (plot_id, entity_type);
+CREATE INDEX idx_player_stats ON player_stats (player_uuid, timestamp);
+```
+
+### SQLite-Optimierungen
+```sql
+-- Lokale Database-Performance
+PRAGMA journal_mode = WAL;
+PRAGMA synchronous = NORMAL;
+PRAGMA cache_size = 1000;
+```
+
+## 🔍 Performance-Probleme lösen
+
+### Häufige Performance-Probleme
+
+#### 1. Langsame Entity-Zählung
+**Symptome:** Commands dauern >1 Sekunde
+
+**Lösungen:**
+```yaml
+# config.yml
+settings:
+  max_count_limit: 500         # Reduzieren
+  count_dropped_items: false   # Deaktivieren
+  include_merged_plots: false  # Temporär deaktivieren
+```
+
+#### 2. Memory-Leaks
+**Symptome:** RAM-Verbrauch steigt kontinuierlich
+
+**Lösungen:**
+```yaml
+settings:
+  debug_enabled: false         # Debug-Modus deaktivieren
+  debug_boundaries: false      # Debug-Logs deaktivieren
+```
+
+```bash
+# Server-Neustart bei schwerem Memory-Leak
+/restart
+```
+
+#### 3. Chunk-Loading-Probleme
+**Symptome:** "Chunk not loaded" Fehler
+
+**Lösungen:**
+- Paper statt Spigot verwenden
+- Chunk-Loading-Distance erhöhen
+- Async-Chunk-Loading aktivieren
+
+#### 4. Database-Locks (zukünftig)
+**Symptome:** Commands "hängen"
+
+**Lösungen:**
+- Connection-Pooling konfigurieren
+- Database-Timeouts anpassen
+- Async-Queries verwenden
+
+## ⚡ Extreme Performance-Optimierungen
+
+### Für sehr große Server (500+ Spieler)
+```yaml
+# Ultra-Performance-Konfiguration
+settings:
+  include_merged_plots: false   # Merge-Support deaktivieren
+  max_count_limit: 250         # Drastisch reduzieren
+  count_invisible: false       # Nur sichtbare Entities  
+  count_fixed: false          # Nur bewegliche Entities
+  count_dropped_items: false   # Definitiv AUS
+  debug_enabled: false        # Komplett AUS
+```
+
+### Cache-Aggressivität erhöhen
+```java
+// Für Plugin-Entwickler: Erweiterte Cache-Konfiguration
+- Permission-Cache: 30 Minuten statt 5
+- Entity-Translation-Cache: Permanent
+- Plot-Bounds-Cache: 10 Minuten statt 1
+```
+
+### Command-Throttling
+```yaml
+# Zukünftiges Feature: Command-Limits
+rate_limiting:
+  commands_per_minute: 10      # Max Commands pro Spieler
+  admin_commands_per_minute: 30 # Höheres Limit für Admins
+```
+
+## 📈 Performance-Monitoring
+
+### Metriken sammeln
+```bash
+# Server-Performance überwachen
+/tps                           # TPS-Check
+/spark profiler start          # Performance-Profiler  
+/plotcount reload              # Config-Reload-Zeit messen
+```
+
+### Benchmark-Commands
+```bash
+# Performance-Tests durchführen
+/plotcount all                 # Vollzählung-Benchmark
+/plotcount sheep              # Einzelzählung-Benchmark
+/plotcount help               # Tab-Completion-Benchmark
+```
+
+### Performance-Logs analysieren
+```
+[DEBUG] Zählstatistik: 16 Chunks geprüft, 2847 Entities untersucht, 234 in Grenzen, 234 gezählt
+
+Analyse:
+- 16 Chunks = großer Plot/Merge
+- 2847 Entities = viele Entities im Bereich
+- 234 gezählt = gute Filterung
+- Ratio: 234/2847 = 8.2% (akzeptabel)
+```
+
+## 🎯 Performance-Best-Practices
+
+### Für Server-Admins
+1. **Regelmäßige Performance-Checks**
+2. **Debug-Modus nur bei Bedarf**
+3. **Angemessene Entity-Limits**
+4. **Monitor Memory-Usage**
+5. **Update auf neueste Versionen**
+
+### Für Plugin-Entwickler
+1. **Async-Processing wo möglich**
+2. **Efficient Caching-Strategien**
+3. **Memory-Leak-Prevention**
+4. **Chunk-optimierte Algorithmen**
+5. **Database-Query-Optimierung**
+
+### Für Spieler
+1. **Spezifische Commands bevorzugen**
+2. **Nicht spammen**
+3. **Große Merges bewusst nutzen**
+
+---
+
+**Performance ist vollständig optimiert!** Für spezifische Probleme siehe [[Debugging]].

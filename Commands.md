@@ -1,111 +1,198 @@
-# EthriaPlotCount — Commands
+# Commands
 
-## Deutsch
+Umfassende Übersicht aller verfügbaren Befehle und Aliases für EthriaPlotCount.
 
-Übersicht
-Dieses Dokument listet alle verfügbaren Befehle des Plugins EthriaPlotCount, erklärt Parameter, Beispielverwendung und zugehörige Berechtigungen. Verwende /epc oder /ethriaplotcount als Präfix (Alias werden je nach Plugin‑Version registriert).
+## 🎯 Haupt-Befehle
 
-Befehlssyntax
-- /epc help
-  - Beschreibung: Zeigt die Hilfe/Übersicht an.
+### `/plotcount <entity>`
+**Beschreibung**: Zählt spezifische Entity-Typen auf dem aktuellen Plot  
+**Berechtigung**: `ethriaplotcount.use`  
+**Beispiele**:
+```bash
+/plotcount sheep       # Zählt Schafe
+/plotcount cow         # Zählt Kühe  
+/plotcount Schaf       # Deutsche Namen funktionieren auch
+/plotcount armor_stand # Zählt Rüstungsständer
+```
 
-- /epc count [player|plot|all]
-  - Beschreibung: Führt eine sofortige Zählung aus. Ohne Parameter wird die eigene Plot‑Zählung angezeigt (konfigurierbar).
-  - Optionen:
-    - player <Name> — Zähle Entities in allen Plots des Spielers.
-    - plot <id> — Zähle Entities in einem bestimmten Plot.
-    - all — Zähle für alle geladenen Plots (Admin-Operation).
-  - Permission:
-    - ethriaplotcount.command.count (für eigene Abfragen)
-    - ethriaplotcount.command.count.other (für andere Spieler)
-    - ethriaplotcount.command.count.all (für globale Abfragen)
-  - Beispiele:
-    - /epc count
-    - /epc count player Notch
-    - /epc count plot 45-12
+### `/plotcount all`
+**Beschreibung**: Zählt alle Entity-Typen auf einmal (Admin)  
+**Berechtigung**: `ethriaplotcount.admin`  
+**Ausgabe**:
+```
+[EthriaCount] » === Entities auf diesem 4er Merge ===
+[EthriaCount] » Schafe: 20
+[EthriaCount] » Kühe: 8
+[EthriaCount] » Rüstungsständer: 3
+[EthriaCount] » === Gesamt: 31 Entities ===
+```
 
-- /epc top [category] [page]
-  - Beschreibung: Zeigt ein Ranking der Plots/Spieler nach Anzahl bestimmter Entity‑Kategorie.
-  - Optionen:
-    - category — z. B. hostile, passive, items
-    - page — Seitenzahl des Rankings
-  - Permission: ethriaplotcount.command.top
-  - Beispiel: /epc top hostile 2
+### `/plotcount *`
+**Beschreibung**: Alternative zu `/plotcount all`  
+**Berechtigung**: `ethriaplotcount.admin`
 
-- /epc toggletracking [on|off]
-  - Beschreibung: Aktiviert/Deaktiviert die automatische Zählung für den aufrufenden Spieler (nützlich für Entwickler/Admins).
-  - Permission: ethriaplotcount.command.toggletracking
-  - Beispiel: /epc toggletracking off
+### `/plotcount help`
+**Beschreibung**: Zeigt Hilfe und verfügbare Entity-Typen  
+**Berechtigung**: `ethriaplotcount.use`
 
-- /epc reload
-  - Beschreibung: Lädt die Konfiguration und Übersetzungen neu.
-  - Permission: ethriaplotcount.command.reload
-  - Beispiel: /epc reload
+### `/plotcount reload`
+**Beschreibung**: Lädt Konfiguration neu  
+**Berechtigung**: `ethriaplotcount.reload`
 
-- /epc reset [plot|player] <id|name>
-  - Beschreibung: Setzt die gespeicherten Zähler für Plot oder Spieler zurück.
-  - Permission:
-    - ethriaplotcount.command.reset
-    - ethriaplotcount.command.reset.other
-  - Beispiele:
-    - /epc reset plot 12-8
-    - /epc reset player Notch
+## 🔄 Command-Aliases
 
-- /epc debug [on|off|log]
-  - Beschreibung: Schaltet Debug‑Modus ein/aus oder gibt aktuelle Debug‑Informationen aus.
-  - Permission: ethriaplotcount.command.debug
-  - Beispiel: /epc debug on
+Das Plugin unterstützt konfigurierbare Aliases für bessere Benutzerfreundlichkeit:
 
-Hinweise
-- Alle Befehle unterstützen Tab‑Completion (siehe Tab-Completion.md).
-- Manche Befehle sind serverweit kostenintensiv (z. B. /epc count all). Nutze sie nur mit passenden Berechtigungen und ggf. außerhalb der Hauptspielzeiten.
+### Standard-Aliases
+| Alias | Beispiel | Beschreibung |
+|-------|----------|--------------|
+| `pc` | `/pc sheep` | Kurzer Alias |
+| `count` | `/count cow` | Englischer Alias |
+| `entitycount` | `/entitycount pig` | Beschreibender Alias |
+| `zählen` | `/zählen Schaf` | Deutscher Alias |
 
-## English
+### Alias-Konfiguration
+```yaml
+# config.yml
+command_aliases:
+  - pc
+  - count
+  - entitycount
+  - zählen
+  - myalias  # Eigene Aliases hinzufügen
+```
 
-Overview
-This page lists all EthriaPlotCount commands: syntax, parameters, examples and required permissions. Commands use the /epc or /ethriaplotcount prefix (aliases may vary by version).
+## 📝 Entity-Namen
 
-Command Syntax
-- /epc help
-  - Description: Show help/overview.
-  - Permission: ethriaplotcount.command.help
+### Deutsche und englische Namen
+Das Plugin akzeptiert sowohl deutsche als auch englische Entity-Namen:
 
-- /epc count [player|plot|all]
-  - Description: Run an immediate count. Without args it shows the caller's plot counts (configurable).
-  - Options:
-    - player <name> — counts across a player's plots.
-    - plot <id> — count a specific plot.
-    - all — count all loaded plots (admin).
-  - Permissions:
-    - ethriaplotcount.command.count
-    - ethriaplotcount.command.count.other
-    - ethriaplotcount.command.count.all
-  - Examples:
-    - /epc count
-    - /epc count player Notch
-    - /epc count plot 45-12
+```bash
+# Beide funktionieren identisch:
+/plotcount sheep  ↔  /plotcount Schaf
+/plotcount cow    ↔  /plotcount Kuh
+/plotcount pig    ↔  /plotcount Schwein
+/plotcount horse  ↔  /plotcount Pferd
+```
 
-- /epc top [category] [page]
-  - Description: Show leaderboard by entity category.
-  - Permission: ethriaplotcount.command.top
+### Unterstützte Entity-Kategorien
+- **Animals**: `sheep`, `cow`, `pig`, `chicken`, `horse`...
+- **Mobs**: `zombie`, `skeleton`, `creeper`, `spider`...
+- **Objects**: `armor_stand`, `item_frame`, `painting`...
+- **Vehicles**: `boat`, `minecart`, `chest_boat`...
+- **Items**: `item`, `experience_orb`...
+- **Projectiles**: `arrow`, `snowball`, `potion`...
 
-- /epc toggletracking [on|off]
-  - Description: Toggle automatic counting for the caller.
-  - Permission: ethriaplotcount.command.toggletracking
+## ⌨️ Tab-Completion
 
-- /epc reload
-  - Description: Reload config and language files.
-  - Permission: ethriaplotcount.command.reload
+### Intelligente Vorschläge
+Tab-Completion zeigt nur Entities an, für die der Spieler Berechtigung hat:
 
-- /epc reset [plot|player] <id|name>
-  - Description: Reset saved counters.
-  - Permission:
-    - ethriaplotcount.command.reset
+```bash
+/plotcount <TAB>
+# Zeigt: sheep, cow, pig, help, reload (je nach Berechtigung)
 
-- /epc debug [on|off|log]
-  - Description: Toggle debug mode or print debug info.
-  - Permission: ethriaplotcount.command.debug
+/pc s<TAB>
+# Zeigt: sheep, skeleton, slime, spider, Schaf, Skelett
+```
 
-Notes
-- Commands use tab completion if enabled.
-- Expensive commands (like counting all plots) should be restricted to admins and used sparingly.
+### Permission-basierte Completion
+- **Normale Spieler**: Nur `animals` → sheep, cow, pig
+- **VIP**: Zusätzlich `entities` → armor_stand, item_frame  
+- **Moderatoren**: Zusätzlich `mobs` → zombie, skeleton
+- **Admins**: Alle Entities + `all`, `*`, `reload`
+
+## 🔐 Permission-Requirements
+
+### Basis-Berechtigungen pro Command
+| Command | Mindest-Permission | Zusätzliche Requirements |
+|---------|-------------------|-------------------------|
+| `/plotcount <entity>` | `ethriaplotcount.use` | Entity-spezifische Permission |
+| `/plotcount all` | `ethriaplotcount.admin` | - |
+| `/plotcount help` | `ethriaplotcount.use` | - |
+| `/plotcount reload` | `ethriaplotcount.reload` | - |
+
+### Entity-spezifische Berechtigungen
+```bash
+# Gruppen-Berechtigungen
+ethriaplotcount.group.animals    # Für alle Tier-Entities
+ethriaplotcount.group.mobs       # Für alle Monster-Entities
+
+# Spezifische Entity-Berechtigungen
+ethriaplotcount.entity.sheep     # Nur für Schafe
+ethriaplotcount.entity.cow       # Nur für Kühe
+```
+
+## 📊 Command-Output-Formate
+
+### Normale Entity-Zählung
+```
+[EthriaCount] » Zähle Schafe auf diesem Plot...
+[EthriaCount] » Ergebnis: 20 Schafe auf diesem Plot gefunden.
+```
+
+### Merge-Plot-Zählung
+```
+[EthriaCount] » Zähle Kühe auf diesem Plot...
+[EthriaCount] » Ergebnis: 8 Kühe auf diesem 4er Merge gefunden.
+```
+
+### Detaillierte Zählung
+```
+[EthriaCount] » Ergebnis: 15 Rüstungsständer gefunden (Sichtbar: 12, Unsichtbar: 3, Fixiert: 8)
+```
+
+### Admin-Gesamt-Zählung
+```
+[EthriaCount] » === Entities auf diesem 3er Merge ===
+[EthriaCount] » Schafe: 20
+[EthriaCount] » Kühe: 8
+[EthriaCount] » Schweine: 5
+[EthriaCount] » Rüstungsständer: 12
+[EthriaCount] » === Gesamt: 45 Entities ===
+```
+
+## ❗ Fehlermeldungen
+
+### Häufige Fehlermeldungen
+```bash
+# Keine Berechtigung
+[EthriaCount] » Du hast keine Berechtigung für diesen Befehl!
+
+# Nicht auf Plot
+[EthriaCount] » Du befindest dich nicht auf einem Plot!
+
+# Unbekannter Entity-Typ
+[EthriaCount] » Unbekannter Entity-Typ: unknownentity
+
+# Plot-Zugriff verweigert
+[EthriaCount] » Du hast keinen Zugriff auf diesen Plot!
+```
+
+## 🎨 Command-Anpassung
+
+### Chat-Prefix anpassen
+```yaml
+# lang/de-de/messages.yml
+prefix: "&8[&6MeinServer&8]&7 » "
+```
+
+### Nachrichten anpassen
+```yaml
+# Beispiel: Erfolgs-Nachricht
+count_result: "&aPerfekt! &e{count} &a{entityName} gezählt."
+```
+
+### Neue Aliases hinzufügen
+```yaml
+# config.yml
+command_aliases:
+  - pc
+  - count
+  - entities
+  - meincommand
+```
+
+---
+
+**Alle Commands sind vollständig dokumentiert!** Für spezifische Entity-Listen siehe [[Entity-Categories]].
