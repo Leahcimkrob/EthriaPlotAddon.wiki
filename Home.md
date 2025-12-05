@@ -9,14 +9,14 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 ## 🌍 Choose Language / Sprache wählen
 
 ### 🇬🇧 English
-- **[🏠 Home](en/Home)** - English Documentation
-- **[📋 Commands](en/Commands)** - All Commands  
-- **[🔐 Permissions](en/PERMISSIONS)** - Permission System
+- **[🏠 Home](en-Home)** - English Documentation
+- **[📋 Commands](en-Commands)** - All Commands  
+- **[🔐 Permissions](en-PERMISSIONS)** - Permission System
 
 ### 🇩🇪 Deutsch  
-- **[🏠 Home](de/Home)** - Deutsche Dokumentation
-- **[📋 Commands](de/Commands)** - Alle Befehle
-- **[🔐 Permissions](de/PERMISSIONS)** - Berechtigungssystem
+- **[🏠 Home](de-Home)** - Deutsche Dokumentation
+- **[📋 Commands](de-Commands)** - Alle Befehle
+- **[🔐 Permissions](de-PERMISSIONS)** - Berechtigungssystem
 
 ---
 
