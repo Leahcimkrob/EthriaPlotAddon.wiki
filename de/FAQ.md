@@ -1,24 +1,54 @@
 # FAQ
 
-Häufig gestellte Fragen und Antworten zu EthriaPlotCount.
+# FAQ
+
+Häufig gestellte Fragen zu EthriaPlotAddon.
+
+---
 
 ## 🤔 Allgemeine Fragen
 
-### ❓ Was ist EthriaPlotCount?
-**A:** EthriaPlotCount ist ein Minecraft-Plugin für PlotSquared, das Spielern ermöglicht, verschiedene Entity-Typen auf ihren Plots zu zählen. Es bietet granulare Berechtigungen, Mehrsprachigkeit und Admin-Tools.
+**❓ Was ist EthriaPlotAddon?**  
+A: Ein Minecraft-Plugin für PlotSquared zum Zählen von Entities auf Plots.
 
-### ❓ Welche Minecraft-Versionen werden unterstützt?
-**A:** Das Plugin ist für Paper 1.21.8+ optimiert und benötigt Java 21+. PlotSquared 7.5.9+ ist erforderlich.
+**❓ Welche Versionen werden unterstützt?**  
+A: Paper 1.21+ mit Java 21+ und PlotSquared 7.5+.
 
-### ❓ Funktioniert es mit Spigot?
-**A:** Das Plugin ist für Paper entwickelt, kann aber grundsätzlich auch auf Spigot laufen. Für beste Performance wird Paper empfohlen.
+**❓ Ist es kostenlos?**  
+A: Ja, Open Source auf [GitHub](https://github.com/Leahcimkrob/EthriaPlotAddon).
 
-### ❓ Ist das Plugin kostenlos?
-**A:** Ja, EthriaPlotCount ist Open Source und kostenlos verfügbar auf [GitHub](https://github.com/Leahcimkrob/EthriaPlotCount).
+---
 
-## 🔧 Installation & Setup
+## 🔧 Installation
 
-### ❓ Wie installiere ich das Plugin?
+**❓ Wie installiere ich das Plugin?**  
+A: JAR-Datei in `plugins/` Ordner legen und Server neustarten.
+
+**❓ Plugin startet nicht?**  
+A: Java 21+ und PlotSquared korrekt installiert? Konsole prüfen.
+
+---
+
+## 🎮 Nutzung
+
+**❓ "Du hast keine Berechtigung" - was tun?**  
+A: `ethriaplotaddon.use` und entsprechende Entity-Berechtigung vergeben.
+
+**❓ Warum werden keine Entities vorgeschlagen?**  
+A: Tab-Completion zeigt nur Entities mit entsprechender Berechtigung.
+
+**❓ Wie zähle ich alle Entities?**  
+A: `/plotcount all` (benötigt `ethriaplotaddon.admin`)
+
+---
+
+## 🌍 Sprachen
+
+**❓ Kann ich die Sprache ändern?**  
+A: Ja, in `config.yml` unter `language: "de-de"` oder `"en-us"`.
+
+**❓ Kann ich eigene Übersetzungen hinzufügen?**  
+A: Ja, neue Ordner in `lang/` erstellen und Dateien kopieren.
 **A:** 
 1. PlotSquared installieren
 2. Plugin-JAR in `/plugins` Ordner legen

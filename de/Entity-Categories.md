@@ -1,24 +1,29 @@
 # Entity Categories
 
-Vollständige Übersicht aller unterstützten Entity-Typen und Kategorien in EthriaPlotCount.
+# Entity Categories
 
-## 📊 Kategorie-Übersicht
+Übersicht der unterstützten Entity-Typen in EthriaPlotAddon.
 
-EthriaPlotCount organisiert alle Minecraft-Entities in 6 logische Hauptkategorien:
+---
 
-| Kategorie | Permission | Anzahl Entities | Beschreibung |
-|-----------|------------|-----------------|--------------|
-| **Animals** | `ethriaplotcount.group.animals` | ~25 | Passive Tiere und NPCs |
-| **Mobs** | `ethriaplotcount.group.mobs` | ~35 | Feindliche und neutrale Monster |
-| **Objects** | `ethriaplotcount.group.entities` | ~8 | Dekorative Objekte |
-| **Vehicles** | `ethriaplotcount.group.vehicles` | ~10 | Fahrzeuge und Transport |
-| **Items** | `ethriaplotcount.group.items` | ~3 | Items und Drops |
-| **Projectiles** | `ethriaplotcount.group.projectiles` | ~15 | Projektile und Wurfgeschosse |
+## 📊 Kategorien
 
-## 🐾 Animals (Tiere)
+| Kategorie | Permission | Beschreibung |
+|-----------|------------|--------------|
+| **Animals** | `ethriaplotaddon.group.animals` | Passive Tiere (Schafe, Kühe, etc.) |
+| **Mobs** | `ethriaplotaddon.group.mobs` | Monster (Zombies, Skelette, etc.) |
+| **Objects** | `ethriaplotaddon.group.entities` | Objekte (Rüstungsständer, Item Frames) |
+| **Vehicles** | `ethriaplotaddon.group.vehicles` | Fahrzeuge (Boote, Loren) |
+| **Items** | `ethriaplotaddon.group.items` | Items auf dem Boden |
+| **Projectiles** | `ethriaplotaddon.group.projectiles` | Projektile (Pfeile, Schneebälle) |
 
-### Übersicht
-Friedliche Tiere, Nutztiere und passive NPCs.
+---
+
+## 📚 Vollständige Liste
+
+Alle Entity-Namen finden Sie in der [Bukkit-Dokumentation](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/entity/package-summary.html).
+
+Deutsche Übersetzungen sind in den Sprachdateien (`lang/de-de/entities.yml`) konfiguriert.
 
 ### Entities
 | Englisch | Deutsch | Beschreibung |
@@ -48,23 +53,6 @@ Friedliche Tiere, Nutztiere und passive NPCs.
 | `frog` | Frosch | Sumpfbewohner |
 | `allay` | Allay | Hilfs-Geister |
 
-### Verwendung
-```bash
-/plotcount animals      # Alle Tiere zählen (falls implementiert)
-/plotcount sheep        # Nur Schafe
-/plotcount Kuh          # Deutsche Namen funktionieren
-/pc horse               # Mit Alias
-```
-
-### Berechtigungen
-```yaml
-# Alle Tiere erlauben
-ethriaplotcount.group.animals: true
-
-# Spezifische Tiere
-ethriaplotcount.entity.sheep: true
-ethriaplotcount.entity.cow: true
-```
 
 ## 👹 Mobs (Monster)
 
@@ -108,15 +96,6 @@ Feindliche, neutrale und aggressive Kreaturen.
 | `elder_guardian` | Großer Wächter | Mini-Boss |
 | `warden` | Warden | Stärkster Mob |
 
-### Berechtigungen
-```yaml
-# Alle Monster
-ethriaplotcount.group.mobs: true
-
-# Nur bestimmte Monster
-ethriaplotcount.entity.zombie: true
-ethriaplotcount.entity.skeleton: true
-```
 
 ## 🏗️ Objects (Objekte)
 
@@ -138,19 +117,6 @@ Dekorative und funktionale Objekte, die von Spielern platziert werden.
 - **Fixed**: Können fixiert sein (nicht entfernbar)
 - **Rotatable**: Können gedreht werden
 
-### Zähl-Optionen
-```yaml
-# config.yml
-settings:
-  count_invisible: true    # Unsichtbare Rüstungsständer mitzählen
-  count_fixed: true       # Fixierte Objekte mitzählen
-```
-
-### Berechtigungen
-```yaml
-ethriaplotcount.group.entities: true
-ethriaplotcount.entity.armor_stand: true
-```
 
 ## 🚗 Vehicles (Fahrzeuge)
 
@@ -174,12 +140,6 @@ Alle transportablen Fahrzeuge und Loren-Typen.
 | `spawner_minecart` | Spawner-Lore | Monster-Spawn |
 | `command_block_minecart` | Befehlsblock-Lore | Befehls-Ausführung |
 
-### Verwendung
-```bash
-/plotcount vehicles     # Alle Fahrzeuge (falls implementiert)
-/plotcount boat         # Nur Boote
-/plotcount minecart     # Nur Loren
-```
 
 ## 📦 Items (Gegenstände)
 
@@ -193,18 +153,6 @@ Gegenstände auf dem Boden und Erfahrung.
 | `experience_orb` | Erfahrungskugel | XP-Drops |
 | `area_effect_cloud` | Effektwolke | Trank-Effekte |
 
-### Konfiguration
-```yaml
-# Normalerweise deaktiviert (Performance)
-settings:
-  count_dropped_items: false   # Standard
-  count_dropped_items: true    # Für spezielle Anwendungen
-```
-
-### Berechtigungen
-```yaml
-ethriaplotcount.group.items: true
-```
 
 ## 🏹 Projectiles (Projektile)
 
@@ -242,47 +190,5 @@ Alle geworfenen, geschossenen oder fliegenden Objekte.
 | `shulker_bullet` | Shulker-Geschoss | Teleport-Projektil |
 | `llama_spit` | Lama-Spucke | Lama-Angriff |
 
-### Berechtigungen
-```yaml
-ethriaplotcount.group.projectiles: true
-```
-
-## 🔍 Entity-Suche und Debugging
-
-### Unbekannte Entities finden
-```bash
-/plotcount all    # Zeigt alle gefundenen Entity-Typen
-```
-
-### Debug für spezifische Entities
-```yaml
-# config.yml
-settings:
-  debug_enabled: true
-  debug_boundaries: true
-```
-
-### Custom Entity-Namen hinzufügen
-```yaml
-# entities.yml
-animals:
-  my_custom_mob: Mein Custom-Mob
-```
-
-## ⚡ Performance-Hinweise
-
-### Große Entity-Zählungen
-- `max_count_limit` in config.yml anpassen
-- Spezifische Entities statt große Gruppen zählen
-- Debug-Modus nur bei Bedarf aktivieren
-
-### Memory-optimierte Entities
-Items und Projektile können memory-intensiv sein:
-```yaml
-settings:
-  count_dropped_items: false    # Empfohlung für große Server
-```
-
----
 
 **Alle 90+ Entity-Typen sind verfügbar!** Für Berechtigungen siehe [[Permissions]].
