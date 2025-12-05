@@ -12,7 +12,7 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 
 ## 🌍 Choose Language / Sprache wählen
 
-<table style="width: 600px;">
+<table style="width: 800px;">
 <tr>
 <td width="50%">
 
