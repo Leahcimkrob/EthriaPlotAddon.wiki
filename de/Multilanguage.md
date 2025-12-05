@@ -20,8 +20,11 @@ language: "de-de"  # oder "en-us"
 
 ### Reload:
 ```bash
-/plotcount reload
+/plotaddon reload
 ```
+
+### Live-Reload 🆕
+Mit der neuen v1.2 kann die Sprache ohne Server-Neustart geändert werden!
 
 ---
 

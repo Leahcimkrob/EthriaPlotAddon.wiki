@@ -20,8 +20,11 @@ language: "en-us"  # or "de-de"
 
 ### Reload:
 ```bash
-/plotcount reload
+/plotaddon reload
 ```
+
+### Live Reload 🆕
+With new v1.2, language can be changed without server restart!
 
 ---
 

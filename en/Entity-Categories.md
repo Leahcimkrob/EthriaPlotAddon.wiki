@@ -8,12 +8,12 @@ Overview of supported entity types in EthriaPlotAddon.
 
 | Category | Permission | Description |
 |----------|------------|-------------|
-| **Animals** | `ethriaplotaddon.group.animals` | Passive animals (sheep, cows, etc.) |
-| **Mobs** | `ethriaplotaddon.group.mobs` | Monsters (zombies, skeletons, etc.) |
-| **Objects** | `ethriaplotaddon.group.entities` | Objects (armor stands, item frames) |
-| **Vehicles** | `ethriaplotaddon.group.vehicles` | Vehicles (boats, minecarts) |
-| **Items** | `ethriaplotaddon.group.items` | Items on the ground |
-| **Projectiles** | `ethriaplotaddon.group.projectiles` | Projectiles (arrows, snowballs) |
+| **Animals** | `ethriaplotaddon.count.group.animals` | Passive animals (sheep, cows, etc.) |
+| **Mobs** | `ethriaplotaddon.count.group.mobs` | Monsters (zombies, skeletons, etc.) |
+| **Objects** | `ethriaplotaddon.count.group.entities` | Objects (armor stands, item frames) |
+| **Vehicles** | `ethriaplotaddon.count.group.vehicles` | Vehicles (boats, minecarts) |
+| **Items** | `ethriaplotaddon.count.group.items` | Items on the ground |
+| **Projectiles** | `ethriaplotaddon.count.group.projectiles` | Projectiles (arrows, snowballs) |
 
 ---
 

@@ -10,12 +10,12 @@
 
 | Kategorie | Permission | Beschreibung |
 |-----------|------------|--------------|
-| **Animals** | `ethriaplotaddon.group.animals` | Passive Tiere (Schafe, Kühe, etc.) |
-| **Mobs** | `ethriaplotaddon.group.mobs` | Monster (Zombies, Skelette, etc.) |
-| **Objects** | `ethriaplotaddon.group.entities` | Objekte (Rüstungsständer, Item Frames) |
-| **Vehicles** | `ethriaplotaddon.group.vehicles` | Fahrzeuge (Boote, Loren) |
-| **Items** | `ethriaplotaddon.group.items` | Items auf dem Boden |
-| **Projectiles** | `ethriaplotaddon.group.projectiles` | Projektile (Pfeile, Schneebälle) |
+| **Animals** | `ethriaplotaddon.count.group.animals` | Passive Tiere (Schafe, Kühe, etc.) |
+| **Mobs** | `ethriaplotaddon.count.group.mobs` | Monster (Zombies, Skelette, etc.) |
+| **Objects** | `ethriaplotaddon.count.group.entities` | Objekte (Rüstungsständer, Item Frames) |
+| **Vehicles** | `ethriaplotaddon.count.group.vehicles` | Fahrzeuge (Boote, Loren) |
+| **Items** | `ethriaplotaddon.count.group.items` | Items auf dem Boden |
+| **Projectiles** | `ethriaplotaddon.count.group.projectiles` | Projektile (Pfeile, Schneebälle) |
 
 ---
 

@@ -1,6 +1,6 @@
 # Debugging
 
-Debug-System für EthriaPlotAddon.
+Debug-System für EthriaPlotAddon mit erweiterten Funktionen.
 
 ---
 
@@ -8,17 +8,34 @@ Debug-System für EthriaPlotAddon.
 
 ### In config.yml:
 ```yaml
-debug_enabled: true
+settings:
+  debug_enabled: true
+  debug_boundaries: true  # Für Plot-Grenz-Details
 ```
 
 ### Reload:
 ```bash
-/plotcount reload
+/plotaddon reload
 ```
 
 ---
 
 ## 📋 Debug-Informationen
+
+### Automatische Debug-Logs
+- **Datei**: `plugins/EthriaPlotAddon/debug.log`
+- **Inhalt**: Plot-Zugriffe, Entity-Zählungen, Permission-Checks
+- **Neue Features**: Plot-Check Operationen, Subcommand-Ausführungen
+
+### Debug-Ausgabe Beispiel:
+```
+[Debug] Spieler MaxMustermann verwendet Befehl '/plotaddon count sheep' auf Plot 1;2
+[Debug] Plot gefunden: 1;2 in Welt plotworld
+[Debug] Inklusive 2 gemergete(r) Plot(s)
+[Debug] Input: 'sheep' -> Konvertiert zu: 'sheep'
+[Debug] PlotCheck für Plot: 1;2 in Welt plotworld
+[Debug] Plot-Besitzer MaxMustermann ist aktuell online
+```
 
 ### Was wird geloggt:
 - Permission-Checks

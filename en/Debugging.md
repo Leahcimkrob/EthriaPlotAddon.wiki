@@ -1,6 +1,6 @@
 # Debugging
 
-Debug system for EthriaPlotAddon.
+Debug system for EthriaPlotAddon with extended functionality.
 
 ---
 
@@ -8,12 +8,14 @@ Debug system for EthriaPlotAddon.
 
 ### In config.yml:
 ```yaml
-debug_enabled: true
+settings:
+  debug_enabled: true
+  debug_boundaries: true  # For plot boundary details
 ```
 
 ### Reload:
 ```bash
-/plotcount reload
+/plotaddon reload
 ```
 
 ---
