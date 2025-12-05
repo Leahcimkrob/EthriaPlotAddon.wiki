@@ -15,7 +15,6 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 <table style="width: 100%; margin: 20px 0; border-spacing: 0;">
 <tr>
 <td style="width: 50%; padding: 15px; vertical-align: top; border: none;">
-
 ### 🇩🇪 Deutsche Dokumentation
 - **[🏠 Startseite](de-Home)** - Deutsche Dokumentation
 - **[📋 Befehle](de-Commands)** - Alle verfügbaren Befehle
@@ -25,7 +24,6 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 
 </td>
 <td style="width: 50%; padding: 15px; vertical-align: top;">
-
 ### 🇬🇧 English Documentation  
 - **[🏠 Home](en-Home)** - English Documentation
 - **[📋 Commands](en-Commands)** - All available commands  
