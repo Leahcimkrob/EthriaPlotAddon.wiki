@@ -14,7 +14,7 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 
 <table>
 <tr>
-<td width="55%">
+<td width="50%">
 
 ### 🇩🇪 Deutsche Dokumentation
 - **[🏠 Startseite](de-Home)** - Deutsche Dokumentation
@@ -24,7 +24,7 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 - **[⚡ Installation](de-Installation)** - Schritt-für-Schritt Anleitung
 
 </td>
-<td width="45%">
+<td width="50%">
 
 ### 🇬🇧 English Documentation  
 - **[🏠 Home](en-Home)** - English Documentation
