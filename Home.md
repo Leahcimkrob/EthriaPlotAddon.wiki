@@ -12,9 +12,9 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 
 ## 🌍 Choose Language / Sprache wählen
 
-<table style="width: 100%; margin: 5px 0; border-spacing: 0;">
+<table style="width: 100%; margin: 20px 0; border-spacing: 20;">
 <tr>
-<td style="width: 50%; padding: 5px; vertical-align: top; border: none;">
+<td style="width: 50%; padding: 20px; vertical-align: top; border: none;">
 
 ### 🇩🇪 Deutsche Dokumentation
 - **[🏠 Startseite](de-Home)** - Deutsche Dokumentation
@@ -24,7 +24,7 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 - **[⚡ Installation](de-Installation)** - Schritt-für-Schritt Anleitung
 
 </td>
-<td style="width: 50%; padding: 5px; vertical-align: top;">
+<td style="width: 50%; padding: 20px; vertical-align: top;">
 
 ### 🇬🇧 English Documentation  
 - **[🏠 Home](en-Home)** - English Documentation
