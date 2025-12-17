@@ -1,6 +1,6 @@
 # 🏠 EthriaPlotAddon Wiki
 
-[![Download](https://img.shields.io/badge/Download-v1.2-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
+[![Download](https://img.shields.io/badge/Download-v1.3-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
 [![Paper](https://img.shields.io/badge/Paper-1.21+-blue.svg)](https://papermc.io/)
 [![PlotSquared](https://img.shields.io/badge/PlotSquared-7.5+-green.svg)](https://github.com/IntellectualSites/PlotSquared)
 
@@ -12,9 +12,9 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 
 ## 🌍 Choose Language / Sprache wählen
 
-<table style="width: 100%; margin: 20px 0; border-spacing: 20;">
+<table style="width: 100%; border-spacing: 20px; margin: 20px 0;">
 <tr>
-<td style="width: 50%; padding: 20px; vertical-align: top; border: none;">
+<td style="width: 50%; padding: 20px; vertical-align: top; background-color: #f6f8fa; border-radius: 8px; border: none;">
 
 ### 🇩🇪 Deutsche Dokumentation
 - **[🏠 Startseite](de-Home)** - Deutsche Dokumentation
@@ -24,7 +24,7 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 - **[⚡ Installation](de-Installation)** - Schritt-für-Schritt Anleitung
 
 </td>
-<td style="width: 50%; padding: 20px; vertical-align: top;">
+<td style="width: 50%; padding: 20px; vertical-align: top; background-color: #f6f8fa; border-radius: 8px; border: none;">
 
 ### 🇬🇧 English Documentation  
 - **[🏠 Home](en-Home)** - English Documentation
@@ -50,19 +50,22 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 ```bash
 /plotaddon help                 # Show available commands
 /plotaddon count sheep          # Count entities  
-/plotaddon check                # Plot information (NEW!)
+/plotaddon check                # Plot information
+/plotaddon check on             # Live ActionBar updates (NEW!)
 ```
 
 ---
 
-## ✨ Features v1.2
+## ✨ Features v1.3
 
 | Feature | Command | Description |
 |---------|---------|-------------|
 | **Entity Counting** | `/plotaddon count <entity>` | Count entities with permissions |
-| **Plot Check** 🆕 | `/plotaddon check [-v]` | Show plot owner & online status |
-| **Live Reload** 🆕 | `/plotaddon reload` | Reload config without restart |
-| **Smart Help** 🆕 | `/plotaddon help` | Dynamic help based on permissions |
+| **Plot Check** | `/plotaddon check [-v]` | Show plot owner & online status |
+| **Live ActionBar** 🆕 | `/plotaddon check on/off` | Real-time plot info in ActionBar |
+| **Auto-Config Update** 🆕 | *Automatic* | Adds missing config values automatically |
+| **Live Reload** | `/plotaddon reload` | Reload config without restart |
+| **Smart Help** | `/plotaddon help` | Dynamic help based on permissions |
 | **Multi-Language** | `config.yml` | German & English support |
 
 ---
