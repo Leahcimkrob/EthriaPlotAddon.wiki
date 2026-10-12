@@ -30,6 +30,13 @@ Complete overview of all EthriaPlotAddon permissions.
 
 ---
 
+## 🗺️ Plot Info Permissions
+
+| Permission | Description | Default |
+|------------|-------------|---------|
+| `ethriaplotaddon.plotinfo.view` | View plot info for the player's own plot | `false` |
+| `ethriaplotaddon.plotinfo.edit` | Edit plot info and view other plots | `op` |
+| `ethriaplotaddon.plotinfo.list` | Use `plotinfo list <player>` | `false` |
 ## 📝 Example Configuration
 
 ### LuckPerms

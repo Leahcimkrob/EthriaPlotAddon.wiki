@@ -25,6 +25,18 @@ All available commands for EthriaPlotAddon in organized tables.
 
 ---
 
+## 🗺️ Plot info
+
+| Command | Description | Permission | Example |
+|---------|-------------|------------|---------|
+| `/plotaddon plotinfo` | Shows plot info and entries for the player's own plot | `ethriaplotaddon.plotinfo.view` | `/plotaddon plotinfo` |
+| `/plotaddon plotinfo <x;y>` | Opens plot info for a plot ID in the current world (editor) | `ethriaplotaddon.plotinfo.edit` | `/plotaddon plotinfo 2;3` |
+| `/plotaddon plotinfo add` | Opens the note input dialog (up to 256 characters) | `ethriaplotaddon.plotinfo.edit` | `/plotaddon plotinfo add` |
+| `/plotaddon plotinfo list <player>` | Lists entries with notes for a player | `ethriaplotaddon.plotinfo.list` | `/plotaddon plotinfo list Alex` |
+
+On the player's own plot, `plotinfo` shows the header, plot count, and entries. Outside their own plot it shows only the plot count. Editors can also view entries on other plots. Entries are interactive: clicking a position teleports, clicking the note opens the book, and editors can use ✎ to edit a note or X to delete it after confirmation.
+
+The list includes entries from the current server and world, ordered by plot ID and date. It shows the plot ID before the position and truncates notes to 15 characters. PlotSquared automatically removes associated plot info entries after a successful plot clear or deletion.
 ## 📝 Notes
 
 - **German/English Names**: Both work (e.g. `sheep` or `schaf`)

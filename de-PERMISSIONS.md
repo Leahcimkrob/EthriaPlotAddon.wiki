@@ -30,6 +30,13 @@ Vollständige Übersicht über alle Berechtigungen von EthriaPlotAddon.
 
 ---
 
+## 🗺️ Plotinfo-Berechtigungen
+
+| Permission | Beschreibung | Standard |
+|------------|--------------|----------|
+| `ethriaplotaddon.plotinfo.view` | Darf Plotinfos des eigenen Plots ansehen | `false` |
+| `ethriaplotaddon.plotinfo.edit` | Darf Plotinfos bearbeiten und fremde Plots ansehen | `op` |
+| `ethriaplotaddon.plotinfo.list` | Darf `plotinfo list <spieler>` verwenden | `false` |
 ## 📝 Beispiel-Konfiguration
 
 ### LuckPerms

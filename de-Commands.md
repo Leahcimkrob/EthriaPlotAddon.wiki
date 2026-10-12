@@ -25,6 +25,18 @@ Alle verfügbaren Befehle von EthriaPlotAddon in übersichtlichen Tabellen.
 
 ---
 
+## 🗺️ Plotinfo
+
+| Befehl | Beschreibung | Permission | Beispiel |
+|--------|--------------|------------|----------|
+| `/plotaddon plotinfo` | Zeigt Plotinfos und Einträge des eigenen Plots | `ethriaplotaddon.plotinfo.view` | `/plotaddon plotinfo` |
+| `/plotaddon plotinfo <x;y>` | Öffnet Plotinfos für eine Plot-ID in der aktuellen Welt (Editor) | `ethriaplotaddon.plotinfo.edit` | `/plotaddon plotinfo 2;3` |
+| `/plotaddon plotinfo add` | Öffnet das Eingabefeld für eine Bemerkung (max. 256 Zeichen) | `ethriaplotaddon.plotinfo.edit` | `/plotaddon plotinfo add` |
+| `/plotaddon plotinfo list <spieler>` | Listet Einträge mit Bemerkungen für einen Spieler auf | `ethriaplotaddon.plotinfo.list` | `/plotaddon plotinfo list Alex` |
+
+Auf dem eigenen Plot zeigt `plotinfo` Header, Plotanzahl und Einträge. Außerhalb eines eigenen Plots wird nur die Plotanzahl angezeigt. Editoren sehen Einträge anderer Plots ebenfalls. Die Zeilen sind interaktiv: Die Position teleportiert, die Bemerkung öffnet das Buch, und Editoren können über ✎ eine Bemerkung ändern oder über X nach Bestätigung löschen.
+
+Die Listenausgabe umfasst Einträge des aktuellen Servers und der aktuellen Welt, sortiert nach Plot-ID und Datum. Sie zeigt die Plot-ID vor der Position; Bemerkungen werden dort auf 15 Zeichen gekürzt. Beim erfolgreichen Löschen oder Leeren eines Plots entfernt PlotSquared die zugehörigen Plotinfo-Einträge automatisch.
 ## 📝 Hinweise
 
 - **Deutsche/Englische Namen**: Beide funktionieren (z.B. `sheep` oder `schaf`)
