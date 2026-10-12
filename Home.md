@@ -1,8 +1,8 @@
 # 🏠 EthriaPlotAddon Wiki
 
-[![Download](https://img.shields.io/badge/Download-v1.3-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
-[![Paper](https://img.shields.io/badge/Paper-1.21+-blue.svg)](https://papermc.io/)
-[![PlotSquared](https://img.shields.io/badge/PlotSquared-7.5+-green.svg)](https://github.com/IntellectualSites/PlotSquared)
+[![Download](https://img.shields.io/badge/Version-1.4-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
+[![Paper](https://img.shields.io/badge/Paper-26.2+-blue.svg)](https://papermc.io/)
+[![PlotSquared](https://img.shields.io/badge/PlotSquared-7.6+-green.svg)](https://github.com/IntellectualSites/PlotSquared)
 
 Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-Plugin für PlotSquared-Server.
 
@@ -56,7 +56,7 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 
 ---
 
-## ✨ Features v1.3
+## ✨ Features v1.4
 
 | Feature | Command | Description |
 |---------|---------|-------------|
@@ -64,6 +64,8 @@ Willkommen zur Dokumentation von **EthriaPlotAddon** - dem modularen Minecraft-P
 | **Plot Check** | `/plotaddon check [-v]` | Show plot owner & online status |
 | **Live ActionBar** 🆕 | `/plotaddon check on/off` | Real-time plot info in ActionBar |
 | **Auto-Config Update** 🆕 | *Automatic* | Adds missing config values automatically |
+| **Plot Info** 🆕 | `/plotinfo` | View and manage plot notes, with clickable entries and book details |
+| **SQLite / MySQL** 🆕 | `config.yml` | Store plot info records in SQLite or MySQL |
 | **Live Reload** | `/plotaddon reload` | Reload config without restart |
 | **Smart Help** | `/plotaddon help` | Dynamic help based on permissions |
 | **Multi-Language** | `config.yml` | German & English support |

@@ -2,6 +2,10 @@
 
 A powerful Minecraft plugin for counting entities and managing plot information on PlotSquared servers.
 
+[![Version](https://img.shields.io/badge/Version-1.4-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
+[![Paper](https://img.shields.io/badge/Paper-26.2+-blue.svg)](https://papermc.io/)
+[![PlotSquared](https://img.shields.io/badge/PlotSquared-7.6+-green.svg)](https://github.com/IntellectualSites/PlotSquared)
+
 ---
 
 ## 📋 Overview
@@ -9,6 +13,8 @@ A powerful Minecraft plugin for counting entities and managing plot information 
 **EthriaPlotAddon** extends PlotSquared with useful features:
 - **Entity counting** on plots with granular permissions
 - **Plot information** display (owner, online status)
+- **Plot info records** with clickable entries, editor actions, and book details
+- **SQLite and MySQL** storage for plot info records
 - **Merged plot support** for large building projects
 - **Multi-language** support (German/English)
 - **Admin tools** for server management
