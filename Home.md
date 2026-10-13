@@ -1,6 +1,6 @@
 # 🏠 EthriaPlotAddon Wiki
 
-[![Download](https://img.shields.io/badge/Version-1.4-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
+[![Download](https://img.shields.io/badge/Version-1.41-brightgreen.svg)](https://github.com/Leahcimkrob/EthriaPlotAddon/releases)
 [![Paper](https://img.shields.io/badge/Paper-26.2+-blue.svg)](https://papermc.io/)
 [![PlotSquared](https://img.shields.io/badge/PlotSquared-7.6+-green.svg)](https://github.com/IntellectualSites/PlotSquared)
 
