@@ -12,6 +12,7 @@ Ein leistungsstarkes Minecraft-Plugin zum Zählen von Entities und Verwalten von
 - **Plotinfo-Notizen** mit klickbaren Positionen, Editorenaktionen und Buchansicht
 - **Join-Benachrichtigungen** über neue oder geänderte Plotnotizen, nach Welt gruppiert und einmalig angezeigt
 - **SQLite- und MySQL-Speicherung** für Plotinfo-Einträge
+- **Plotcheck-Offlinezeiten** lokal in SQLite oder serverübergreifend über MySQL
 - **Merge-Plot-Unterstützung** für große Bauprojekte
 - **Mehrsprachigkeit** (Deutsch/Englisch)
 - **Admin-Tools** für Serververwaltung

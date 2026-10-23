@@ -12,6 +12,7 @@ All available commands for EthriaPlotAddon in organized tables.
 | `/plotcount <entity>` | Short alias for count | `ethriaplotaddon.count.*` | `/plotcount cow` |
 | `/plotaddon check` | Plot owner information | `ethriaplotaddon.plotcheck.use` | `/plotaddon check` |
 | `/plotaddon check -v` | Extended plot info | `ethriaplotaddon.plotcheck.use` | `/plotaddon check -v` |
+| `/plotaddon check on` / `off` | Toggle ActionBar live updates (admin) | `ethriaplotaddon.admin` | `/plotaddon check on` |
 | `/plotaddon help` | Show available commands | *none* | `/plotaddon help` |
 
 ---
@@ -22,6 +23,9 @@ All available commands for EthriaPlotAddon in organized tables.
 |---------|-------------|------------|---------|
 | `/plotaddon count all` | Count all entity types | `ethriaplotaddon.admin` | `/plotaddon count all` |
 | `/plotaddon reload` | Reload configuration | `ethriaplotaddon.count.reload` | `/plotaddon reload` |
+| `/plotaddon plotinfoimport <sqlite|mysql> <sqlite|mysql>` | Merge Plot Info from source into destination | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotinfoimport sqlite mysql` |
+| `/plotaddon plotcheckimport <sqlite|mysql> <sqlite|mysql>` | Merge Plot Check data; newer source rows update the destination | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotcheckimport sqlite mysql` |
+| `/plotaddon convert <sqlite|mysql> <sqlite|mysql>` | Transfer Plot Info data between database types | `ethriaplotaddon.admin.convert` | `/plotaddon convert sqlite mysql` |
 
 ---
 

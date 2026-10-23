@@ -27,6 +27,8 @@ Vollständige Übersicht über alle Berechtigungen von EthriaPlotAddon.
 | `ethriaplotaddon.count.reload` | Darf Konfiguration neu laden | `op` |
 | `ethriaplotaddon.count.entity.*` | Darf alle Entity-Typen zählen | `op` |
 | `ethriaplotaddon.count.group.*` | Darf alle Gruppen zählen | `op` |
+| `ethriaplotaddon.admin.databaseimport` | Darf Plotinfo- und Plotcheck-Datenbanken zusammenführen | `op` |
+| `ethriaplotaddon.admin.convert` | Darf Plotinfo zwischen SQLite und MySQL übertragen | `false` |
 
 ---
 

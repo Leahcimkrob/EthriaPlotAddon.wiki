@@ -5,9 +5,10 @@ Schritt-für-Schritt-Anleitung zur Installation von EthriaPlotCount.
 ## 📋 Voraussetzungen
 
 ### System-Anforderungen
-- **Java**: 21 oder höher
-- **Server-Software**: Paper 1.21.8+ (empfohlen)
-- **PlotSquared**: Version 7.5.9 oder höher
+- **Java**: 25 oder höher
+- **Server-Software**: Paper 26.2 oder höher
+- **PlotSquared**: Version 7.6 oder höher
+- **PlaceholderAPI**: erforderlich
 - **RAM**: Mindestens 512MB verfügbar
 
 ### Abhängigkeiten prüfen

@@ -27,6 +27,8 @@ Complete overview of all EthriaPlotAddon permissions.
 | `ethriaplotaddon.count.reload` | Can reload configuration | `op` |
 | `ethriaplotaddon.count.entity.*` | Can count all entity types | `op` |
 | `ethriaplotaddon.count.group.*` | Can count all groups | `op` |
+| `ethriaplotaddon.admin.databaseimport` | Merge Plot Info and Plot Check databases | `op` |
+| `ethriaplotaddon.admin.convert` | Transfer Plot Info between SQLite and MySQL | `false` |
 
 ---
 

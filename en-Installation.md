@@ -6,9 +6,10 @@ Installation of EthriaPlotAddon.
 
 ## 📋 Requirements
 
-- **Java**: 21+
-- **Server**: Paper 1.21+ (recommended)  
-- **PlotSquared**: Version 7.5+
+- **Java**: 25+
+- **Server**: Paper 26.2+
+- **PlotSquared**: Version 7.6+
+- **PlaceholderAPI**: required plugin dependency
 
 ---
 

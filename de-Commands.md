@@ -12,6 +12,7 @@ Alle verfügbaren Befehle von EthriaPlotAddon in übersichtlichen Tabellen.
 | `/plotcount <entity>` | Kurz-Alias für count | `ethriaplotaddon.count.*` | `/plotcount kuh` |
 | `/plotaddon check` | Plot-Besitzer Information | `ethriaplotaddon.plotcheck.use` | `/plotaddon check` |
 | `/plotaddon check -v` | Erweiterte Plot-Info | `ethriaplotaddon.plotcheck.use` | `/plotaddon check -v` |
+| `/plotaddon check on` / `off` | ActionBar-Liveanzeige aktivieren/deaktivieren (Admin) | `ethriaplotaddon.admin` | `/plotaddon check on` |
 | `/plotaddon help` | Zeige verfügbare Befehle | *keine* | `/plotaddon help` |
 
 ---
@@ -22,6 +23,9 @@ Alle verfügbaren Befehle von EthriaPlotAddon in übersichtlichen Tabellen.
 |--------|--------------|------------|----------|
 | `/plotaddon count all` | Zähle alle Entity-Typen | `ethriaplotaddon.admin` | `/plotaddon count all` |
 | `/plotaddon reload` | Konfiguration neu laden | `ethriaplotaddon.count.reload` | `/plotaddon reload` |
+| `/plotaddon plotinfoimport <sqlite|mysql> <sqlite|mysql>` | Führt Plotinfo-Daten aus der Quelle ins Ziel zusammen | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotinfoimport sqlite mysql` |
+| `/plotaddon plotcheckimport <sqlite|mysql> <sqlite|mysql>` | Führt Plotcheck-Daten zusammen; neuere Quelldaten aktualisieren das Ziel | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotcheckimport sqlite mysql` |
+| `/plotaddon convert <sqlite|mysql> <sqlite|mysql>` | Überträgt Plotinfo-Daten zwischen Datenbanktypen | `ethriaplotaddon.admin.convert` | `/plotaddon convert sqlite mysql` |
 
 ---
 
