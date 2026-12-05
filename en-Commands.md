@@ -28,6 +28,14 @@ All available commands for EthriaPlotAddon in organized tables.
 | `/plotaddon plotinfoimport <sqlite|mysql> <sqlite|mysql>` | Merge Plot Info from source into destination | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotinfoimport sqlite mysql` |
 | `/plotaddon plotcheckimport <sqlite|mysql> <sqlite|mysql>` | Merge Plot Check data; newer source rows update the destination | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotcheckimport sqlite mysql` |
 | `/plotaddon convert <sqlite|mysql> <sqlite|mysql>` | Transfer Plot Info data between database types | `ethriaplotaddon.admin.convert` | `/plotaddon convert sqlite mysql` |
+| `/plotborder config border` | Open the plot border block configuration | `ethriaplotaddon.plotborder.config` | `/plotborder config border` |
+| `/plotborder config wall` | Open the plot wall block configuration | `ethriaplotaddon.plotborder.config` | `/plotborder config wall` |
+| `/plotborder config permission border` | Configure permissions for plot border blocks | `ethriaplotaddon.plotborder.config` | `/plotborder config permission border` |
+| `/plotborder config permission wall` | Configure permissions for plot wall blocks | `ethriaplotaddon.plotborder.config` | `/plotborder config permission wall` |
+| `/plotborder reload` | Reload PlotBorder configuration and language files | `ethriaplotaddon.plotborder.config` | `/plotborder reload` |
+| `/plotborder convert <sqlite|mysql> <sqlite|mysql>` | Copy PlotBorder data between database types | `ethriaplotaddon.plotborder.admin` | `/plotborder convert sqlite mysql` |
+| `/plotborder clean-used` | Delete used purchase records older than 30 days | `ethriaplotaddon.plotborder.admin` | `/plotborder clean-used` |
+| `/plotborder log <name> [page]` | Show a player's purchases and usage history | `ethriaplotaddon.plotborder.log` | `/plotborder log Alex` |
 
 ---
 

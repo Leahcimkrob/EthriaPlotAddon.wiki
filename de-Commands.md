@@ -28,6 +28,14 @@ Alle verfügbaren Befehle von EthriaPlotAddon in übersichtlichen Tabellen.
 | `/plotaddon plotinfoimport <sqlite|mysql> <sqlite|mysql>` | Führt Plotinfo-Daten aus der Quelle ins Ziel zusammen | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotinfoimport sqlite mysql` |
 | `/plotaddon plotcheckimport <sqlite|mysql> <sqlite|mysql>` | Führt Plotcheck-Daten zusammen; neuere Quelldaten aktualisieren das Ziel | `ethriaplotaddon.admin.databaseimport` | `/plotaddon plotcheckimport sqlite mysql` |
 | `/plotaddon convert <sqlite|mysql> <sqlite|mysql>` | Überträgt Plotinfo-Daten zwischen Datenbanktypen | `ethriaplotaddon.admin.convert` | `/plotaddon convert sqlite mysql` |
+| `/plotborder config border` | Öffnet die Konfiguration der Plotrand-Blöcke | `ethriaplotaddon.plotborder.config` | `/plotborder config border` |
+| `/plotborder config wall` | Öffnet die Konfiguration der Plotwand-Blöcke | `ethriaplotaddon.plotborder.config` | `/plotborder config wall` |
+| `/plotborder config permission border` | Konfiguriert Permissions für Plotrand-Blöcke | `ethriaplotaddon.plotborder.config` | `/plotborder config permission border` |
+| `/plotborder config permission wall` | Konfiguriert Permissions für Plotwand-Blöcke | `ethriaplotaddon.plotborder.config` | `/plotborder config permission wall` |
+| `/plotborder reload` | Lädt Plotborder-Konfigurationen und Sprachdateien neu | `ethriaplotaddon.plotborder.config` | `/plotborder reload` |
+| `/plotborder convert <sqlite|mysql> <sqlite|mysql>` | Kopiert Plotborder-Daten zwischen Datenbanktypen | `ethriaplotaddon.plotborder.admin` | `/plotborder convert sqlite mysql` |
+| `/plotborder clean-used` | Löscht verwendete Kaufdatensätze, die älter als 30 Tage sind | `ethriaplotaddon.plotborder.admin` | `/plotborder clean-used` |
+| `/plotborder log <name> [seite]` | Zeigt Käufe und Nutzungen eines Spielers | `ethriaplotaddon.plotborder.log` | `/plotborder log Alex` |
 
 ---
 
