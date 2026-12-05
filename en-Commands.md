@@ -14,6 +14,8 @@ All available commands for EthriaPlotAddon in organized tables.
 | `/plotaddon check -v` | Extended plot info | `ethriaplotaddon.plotcheck.use` | `/plotaddon check -v` |
 | `/plotaddon check on` / `off` | Toggle ActionBar live updates (admin) | `ethriaplotaddon.admin` | `/plotaddon check on` |
 | `/plotaddon help` | Show available commands | *none* | `/plotaddon help` |
+| `/plotborder border` | Select and apply a plot border | `ethriaplotaddon.command.plotborder.border.use` | `/plotborder border` |
+| `/plotborder wall` | Select and apply a plot wall | `ethriaplotaddon.command.plotborder.wall.use` | `/plotborder wall` |
 
 ---
 

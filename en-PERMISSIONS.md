@@ -15,6 +15,9 @@ Complete overview of all EthriaPlotAddon permissions.
 | `ethriaplotaddon.count.group.vehicles` | Can count vehicles | `false` |
 | `ethriaplotaddon.count.group.items` | Can count items | `false` |
 | `ethriaplotaddon.plotcheck.use` | Can check plot information | `false` |
+| `ethriaplotaddon.command.plotborder.border.use` | Can use `/plotborder border` | `false` |
+| `ethriaplotaddon.command.plotborder.wall.use` | Can use `/plotborder wall` | `false` |
+| `ethriaplotaddon.plotborder.use` | Legacy permission that grants both PlotBorder commands | `false` |
 
 ---
 
@@ -29,6 +32,9 @@ Complete overview of all EthriaPlotAddon permissions.
 | `ethriaplotaddon.count.group.*` | Can count all groups | `op` |
 | `ethriaplotaddon.admin.databaseimport` | Merge Plot Info and Plot Check databases | `op` |
 | `ethriaplotaddon.admin.convert` | Transfer Plot Info between SQLite and MySQL | `false` |
+| `ethriaplotaddon.plotborder.config` | Configure plot border and wall blocks | `false` |
+| `ethriaplotaddon.plotborder.admin` | Run PlotBorder database maintenance | `op` |
+| `ethriaplotaddon.plotborder.log` | View PlotBorder purchase and usage logs | `op` |
 
 ---
 
@@ -47,6 +53,12 @@ Complete overview of all EthriaPlotAddon permissions.
 /lp group default permission set ethriaplotaddon.count.own true
 /lp group default permission set ethriaplotaddon.count.group.animals true
 /lp group default permission set ethriaplotaddon.plotcheck.use true
+/lp group default permission set ethriaplotaddon.command.plotborder.border.use true
+/lp group default permission set ethriaplotaddon.command.plotborder.wall.use true
+
+# Border only, without wall
+/lp group default permission set ethriaplotaddon.command.plotborder.border.use true
+/lp group default permission set ethriaplotaddon.command.plotborder.wall.use false
 
 # VIP players
 /lp group vip permission set ethriaplotaddon.count.group.* true

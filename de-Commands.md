@@ -14,6 +14,8 @@ Alle verfügbaren Befehle von EthriaPlotAddon in übersichtlichen Tabellen.
 | `/plotaddon check -v` | Erweiterte Plot-Info | `ethriaplotaddon.plotcheck.use` | `/plotaddon check -v` |
 | `/plotaddon check on` / `off` | ActionBar-Liveanzeige aktivieren/deaktivieren (Admin) | `ethriaplotaddon.admin` | `/plotaddon check on` |
 | `/plotaddon help` | Zeige verfügbare Befehle | *keine* | `/plotaddon help` |
+| `/plotborder border` | Plotrand auswählen und setzen | `ethriaplotaddon.command.plotborder.border.use` | `/plotborder border` |
+| `/plotborder wall` | Plotwand auswählen und setzen | `ethriaplotaddon.command.plotborder.wall.use` | `/plotborder wall` |
 
 ---
 
